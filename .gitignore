@@ -1,0 +1,14 @@
+# Python virtual environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Local secrets
+.env
+
+# User saved resumes (personal data)
+saved_resumes/
+
+# macOS system files
+.DS_Store

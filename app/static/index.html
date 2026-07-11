@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Tailorer Agent</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Marked JS for markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- CSS Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <header class="app-header">
+        <div class="logo">
+            <span class="icon">✨</span>
+            <h1>Resume<span>Tailorer</span></h1>
+        </div>
+        <div class="header-actions">
+            <button id="btn-settings" class="btn btn-secondary">
+                <span class="icon">⚙️</span> Settings
+            </button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Left Panel: Job & Input -->
+        <section class="panel panel-input">
+            <div class="panel-header">
+                <h2>1. Setup Job & Resume</h2>
+            </div>
+            
+            <div class="panel-body">
+                <!-- Base Resume Selection/Input -->
+                <div class="form-group">
+                    <label for="base-resume">Original Resume (Markdown or Text)</label>
+                    <textarea id="base-resume" placeholder="Paste your original resume here... (Tip: markdown works best)"></textarea>
+                </div>
+
+                <!-- Job Description Input -->
+                <div class="form-group">
+                    <label for="jd-url">Job Posting URL</label>
+                    <div class="input-with-action">
+                        <input type="url" id="jd-url" placeholder="https://example.com/jobs/software-engineer">
+                        <button id="btn-extract" class="btn btn-primary">Extract JD</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="job-description">Job Description (extracted text)</label>
+                    <textarea id="job-description" placeholder="Or paste the job description text directly here..."></textarea>
+                </div>
+
+                <!-- Custom instructions -->
+                <div class="form-group">
+                    <label for="tailor-instructions">Additional Tailoring Instructions (Optional)</label>
+                    <textarea id="tailor-instructions" placeholder="e.g. 'Focus on my backend experience', 'Keep it to 1 page', 'Highlight AWS details'" rows="2"></textarea>
+                </div>
+
+                <button id="btn-tailor" class="btn btn-accent btn-large">
+                    <span class="spinner" id="tailor-spinner"></span>
+                    Tailor Resume ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- Right Panel: Output & Editor -->
+        <section class="panel panel-output">
+            <div class="panel-header">
+                <h2>2. Tailored Resume Preview & Edit</h2>
+                <div class="panel-actions">
+                    <button id="btn-toggle-view" class="btn btn-small btn-secondary">Edit Mode</button>
+                    <button id="btn-save" class="btn btn-small btn-success" disabled>Save Copy</button>
+                </div>
+            </div>
+            
+            <div class="panel-body output-area">
+                <!-- Preview Mode -->
+                <div id="resume-preview" class="resume-view markdown-body">
+                    <div class="empty-state">
+                        <span class="emoji">📝</span>
+                        <p>Your tailored resume will appear here.</p>
+                        <p class="subtext">Fill out the details on the left and click "Tailor Resume".</p>
+                    </div>
+                </div>
+                
+                <!-- Edit Mode (hidden by default) -->
+                <div id="resume-edit-container" class="resume-view hidden">
+                    <textarea id="resume-editor" class="editor-textarea" placeholder="Edit the tailored resume..."></textarea>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button id="btn-close-settings" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="api-provider">LLM Provider</label>
+                    <select id="api-provider" style="background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.75rem 1rem; color: var(--text-primary); font-family: var(--font-sans); font-size: 0.95rem;">
+                        <option value="gemini">Gemini API</option>
+                        <option value="nvidia">NVIDIA API</option>
+                    </select>
+                </div>
+                <div id="gemini-settings-group" class="form-group">
+                    <label for="gemini-key">Gemini API Key</label>
+                    <input type="password" id="gemini-key" placeholder="Enter your Gemini API key...">
+                    <label for="gemini-model" style="margin-top: 0.5rem;">Gemini Model</label>
+                    <input type="text" id="gemini-model" value="gemini-1.5-flash" placeholder="gemini-1.5-flash">
+                </div>
+                <div id="nvidia-settings-group" class="form-group hidden" style="display: none;">
+                    <label for="nvidia-key">NVIDIA API Key</label>
+                    <input type="password" id="nvidia-key" placeholder="nvapi-...">
+                    <label for="nvidia-model" style="margin-top: 0.5rem;">NVIDIA Model</label>
+                    <input type="text" id="nvidia-model" value="meta/llama-3.1-70b-instruct" placeholder="meta/llama-3.1-70b-instruct">
+                </div>
+                <small class="help-text">Your API configurations are saved locally in your browser's session storage.</small>
+                <div class="form-group">
+                    <h4>Saved Resumes</h4>
+                    <ul id="saved-resumes-list" class="saved-list">
+                        <!-- Dynamically filled -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
