@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const nvidiaModelInput = document.getElementById('nvidia-model');
     const savedResumesList = document.getElementById('saved-resumes-list');
     
+    const btnThemeToggle = document.getElementById('btn-theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
     const baseResumeInput = document.getElementById('base-resume');
     const jdUrlInput = document.getElementById('jd-url');
     const btnExtract = document.getElementById('btn-extract');
@@ -30,6 +32,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentMode = 'preview'; // 'preview' or 'edit'
     let tailoredContent = '';
+
+    // Load Theme Preference
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-theme');
+        themeIcon.textContent = '🌙';
+        btnThemeToggle.setAttribute('title', 'Switch to Dark Mode');
+    } else {
+        document.body.classList.remove('light-theme');
+        themeIcon.textContent = '☀️';
+        btnThemeToggle.setAttribute('title', 'Switch to Light Mode');
+    }
+
+    // Toggle Theme
+    btnThemeToggle.addEventListener('click', () => {
+        const isLight = document.body.classList.toggle('light-theme');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        themeIcon.textContent = isLight ? '🌙' : '☀️';
+        btnThemeToggle.setAttribute('title', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+    });
 
     // Load saved settings
     const savedProvider = localStorage.getItem('api_provider') || 'gemini';
@@ -211,12 +233,12 @@ document.addEventListener('DOMContentLoaded', () => {
             renderPreview(tailoredContent);
             
             btnSave.disabled = false;
-            showToast('Resume tailored successfully! ✨');
+            showToast('Resume tailored successfully.');
         } catch (err) {
             showToast(err.message, true);
         } finally {
             btnTailor.disabled = false;
-            btnTailor.innerHTML = 'Tailor Resume ✨';
+            btnTailor.innerHTML = 'Tailor Resume';
             tailorSpinner.style.display = 'none';
         }
     });

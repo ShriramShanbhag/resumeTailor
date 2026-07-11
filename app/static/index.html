@@ -14,14 +14,15 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="glass-bg"></div>
-    
     <header class="app-header">
         <div class="logo">
-            <span class="icon">✨</span>
-            <h1>Resume<span>Tailorer</span></h1>
+            <span class="icon">👔</span>
+            <h1>Resume<span>Tailor</span></h1>
         </div>
         <div class="header-actions">
+            <button id="btn-theme-toggle" class="btn btn-secondary" style="padding: 0.55rem 0.75rem;" title="Toggle Theme">
+                <span class="icon" id="theme-icon">☀️</span>
+            </button>
             <button id="btn-settings" class="btn btn-secondary">
                 <span class="icon">⚙️</span> Settings
             </button>
@@ -64,7 +65,7 @@
 
                 <button id="btn-tailor" class="btn btn-accent btn-large">
                     <span class="spinner" id="tailor-spinner"></span>
-                    Tailor Resume ✨
+                    Tailor Resume
                 </button>
             </div>
         </section>
@@ -83,9 +84,8 @@
                 <!-- Preview Mode -->
                 <div id="resume-preview" class="resume-view markdown-body">
                     <div class="empty-state">
-                        <span class="emoji">📝</span>
                         <p>Your tailored resume will appear here.</p>
-                        <p class="subtext">Fill out the details on the left and click "Tailor Resume".</p>
+                        <p class="subtext">Provide the details on the left and click "Tailor Resume".</p>
                     </div>
                 </div>
                 
@@ -107,7 +107,7 @@
             <div class="modal-body">
                 <div class="form-group">
                     <label for="api-provider">LLM Provider</label>
-                    <select id="api-provider" style="background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.75rem 1rem; color: var(--text-primary); font-family: var(--font-sans); font-size: 0.95rem;">
+                    <select id="api-provider">
                         <option value="gemini">Gemini API</option>
                         <option value="nvidia">NVIDIA API</option>
                     </select>
