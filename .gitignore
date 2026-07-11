@@ -12,3 +12,6 @@ saved_resumes/
 
 # macOS system files
 .DS_Store
+
+# Reference materials / blog drafts
+devto_blog.md

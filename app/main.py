@@ -30,7 +30,7 @@ class TailorRequest(BaseModel):
     job_description: str
     provider: Optional[str] = "gemini" # "gemini" or "nvidia"
     gemini_key: Optional[str] = None
-    gemini_model: Optional[str] = "gemini-1.5-flash"
+    gemini_model: Optional[str] = "gemini-3.1-flash-lite"
     nvidia_key: Optional[str] = None
     nvidia_model: Optional[str] = "meta/llama-3.1-70b-instruct"
     instructions: Optional[str] = ""
@@ -137,7 +137,7 @@ Provide ONLY the tailored resume in Markdown. Do not include introductory text, 
         
         try:
             genai.configure(api_key=gemini_key)
-            model = genai.GenerativeModel(req.gemini_model or "gemini-1.5-flash")
+            model = genai.GenerativeModel(req.gemini_model or "gemini-3.1-flash-lite")
             response = model.generate_content(prompt)
             text = response.text
         except Exception as e:

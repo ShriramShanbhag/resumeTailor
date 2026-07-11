@@ -123,13 +123,30 @@
                     <label for="gemini-key">Gemini API Key</label>
                     <input type="password" id="gemini-key" placeholder="Enter your Gemini API key...">
                     <label for="gemini-model" style="margin-top: 0.5rem;">Gemini Model</label>
-                    <input type="text" id="gemini-model" value="gemini-1.5-flash" placeholder="gemini-1.5-flash">
+                    <select id="gemini-model">
+                        <option value="gemini-3.1-flash-lite" selected>gemini-3.1-flash-lite</option>
+                        <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+                        <option value="gemini-3.5-pro">gemini-3.5-pro</option>
+                        <option value="gemini-3.1-flash">gemini-3.1-flash</option>
+                        <option value="gemini-3.1-pro">gemini-3.1-pro</option>
+                        <option value="gemini-3.0-flash">gemini-3.0-flash</option>
+                        <option value="gemini-3.0-pro">gemini-3.0-pro</option>
+                        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                        <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                        <option value="gemini-2.0-flash-lite">gemini-2.0-flash-lite</option>
+                    </select>
                 </div>
                 <div id="nvidia-settings-group" class="form-group hidden" style="display: none;">
                     <label for="nvidia-key">NVIDIA API Key</label>
                     <input type="password" id="nvidia-key" placeholder="nvapi-...">
                     <label for="nvidia-model" style="margin-top: 0.5rem;">NVIDIA Model</label>
-                    <input type="text" id="nvidia-model" value="meta/llama-3.1-70b-instruct" placeholder="meta/llama-3.1-70b-instruct">
+                    <select id="nvidia-model">
+                        <option value="meta/llama-3.3-70b-instruct" selected>meta/llama-3.3-70b-instruct</option>
+                        <option value="meta/llama-3.1-8b-instruct">meta/llama-3.1-8b-instruct</option>
+                        <option value="mistralai/ministral-14b-instruct-2512">mistralai/ministral-14b-instruct-2512</option>
+                        <option value="mistralai/mistral-large-3-675b-instruct-2512">mistralai/mistral-large-3-675b-instruct-2512</option>
+                    </select>
                 </div>
                 <small class="help-text">Your API configurations are saved locally in your browser's session storage.</small>
                 <div class="form-group">

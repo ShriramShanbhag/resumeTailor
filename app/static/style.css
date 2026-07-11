@@ -483,7 +483,7 @@ textarea:focus, input:focus, select:focus {
     border: 1px solid var(--primary-color);
     border-radius: 8px;
     padding: 0.75rem 1.25rem;
-    color: #fff;
+    color: var(--text-primary);
     font-size: 0.85rem;
     box-shadow: var(--shadow-subtle);
     z-index: 1000;
