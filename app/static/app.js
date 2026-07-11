@@ -36,18 +36,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // Load Theme Preference
     const savedTheme = localStorage.getItem('theme') || 'dark';
     if (savedTheme === 'light') {
-        document.body.classList.add('light-theme');
+        document.documentElement.classList.add('light-theme');
         themeIcon.textContent = '🌙';
         btnThemeToggle.setAttribute('title', 'Switch to Dark Mode');
     } else {
-        document.body.classList.remove('light-theme');
+        document.documentElement.classList.remove('light-theme');
         themeIcon.textContent = '☀️';
         btnThemeToggle.setAttribute('title', 'Switch to Light Mode');
     }
 
     // Toggle Theme
     btnThemeToggle.addEventListener('click', () => {
-        const isLight = document.body.classList.toggle('light-theme');
+        const isLight = document.documentElement.classList.toggle('light-theme');
         localStorage.setItem('theme', isLight ? 'light' : 'dark');
         themeIcon.textContent = isLight ? '🌙' : '☀️';
         btnThemeToggle.setAttribute('title', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');

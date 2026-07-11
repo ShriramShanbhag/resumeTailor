@@ -522,7 +522,7 @@ textarea:focus, input:focus, select:focus {
 }
 
 /* Light Theme overrides */
-body.light-theme {
+.light-theme {
     --bg-primary: #f8fafc;
     --bg-secondary: #ffffff;
     --bg-panel: #f8fafc;
@@ -538,57 +538,57 @@ body.light-theme {
     --shadow-subtle: 0 10px 30px -10px rgba(148, 163, 184, 0.15);
 }
 
-body.light-theme textarea,
-body.light-theme input[type="text"],
-body.light-theme input[type="url"],
-body.light-theme input[type="password"],
-body.light-theme select {
+.light-theme textarea,
+.light-theme input[type="text"],
+.light-theme input[type="url"],
+.light-theme input[type="password"],
+.light-theme select {
     background: #f8fafc;
 }
 
-body.light-theme .app-header {
+.light-theme .app-header {
     background: #ffffff;
 }
 
-body.light-theme .panel-header {
+.light-theme .panel-header {
     background: rgba(241, 245, 249, 0.8);
 }
 
-body.light-theme .resume-view {
+.light-theme .resume-view {
     background: #ffffff;
 }
 
-body.light-theme .markdown-body {
+.light-theme .markdown-body {
     color: #334155;
 }
 
-body.light-theme .markdown-body h1,
-body.light-theme .markdown-body h2,
-body.light-theme .markdown-body h3 {
+.light-theme .markdown-body h1,
+.light-theme .markdown-body h2,
+.light-theme .markdown-body h3 {
     color: #0f172a;
 }
 
-body.light-theme .markdown-body code {
+.light-theme .markdown-body code {
     background: #f1f5f9;
 }
 
-body.light-theme .saved-list {
+.light-theme .saved-list {
     background: #f8fafc;
 }
 
-body.light-theme .btn-secondary:hover {
+.light-theme .btn-secondary:hover {
     background: rgba(0, 0, 0, 0.03);
 }
 
-body.light-theme .btn-accent {
+.light-theme .btn-accent {
     color: #fff;
 }
 
-body.light-theme .empty-state p {
+.light-theme .empty-state p {
     color: var(--text-primary);
 }
 
-body.light-theme .modal-header {
+.light-theme .modal-header {
     background: rgba(241, 245, 249, 0.8);
 }
 
