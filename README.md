@@ -1,4 +1,4 @@
-# Resume Tailor 🤖✨
+# ResumeTailor
 
 A premium, modern local web application that automatically extracts job descriptions from job posting URLs and tailors your resume to the target job description using AI (Gemini or NVIDIA APIs).
 
